@@ -1,0 +1,4 @@
+customshell
+*.o
+*.out
+.vscode/
