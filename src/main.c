@@ -10,6 +10,7 @@
 #include "../include/builtins.h"
 #include "../include/arena.h"
 #include "../include/parser.h"
+#include "../include/run_external.h"
 
 
 int main(){
@@ -48,6 +49,9 @@ int main(){
         //tokenize and return a pointer to the array of tokens
         char ** argv = tokenize(line, st_arena);
 
+        //ignore null commands
+        if(argv[0] == NULL) continue;
+
         if(strcmp(argv[0], "exit") == 0){
             break;
         }
@@ -57,16 +61,7 @@ int main(){
         }
 
         else{
-            // code for ls
-            // 1. make a new subprocess
-            // 2. establish a pipe
-            // run the command
-            // read and print
-
-            // Temporary placeholdER DELETE LATER!!!!!!
-            for (int i = 0; argv[i] != NULL; i++) {
-                printf("argv[%d]: '%s'\n", i, argv[i]);
-            }
+            execute_extern(argv);            
         }
     }
     

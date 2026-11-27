@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -g -Iinclude
 ASAN = -fsanitize=address,undefined
 
-SRC = src/main.c src/arena.c src/parser.c src/builtins.c 
+SRC = src/main.c src/arena.c src/parser.c src/builtins.c  src/run_external.c
 TARGET = customshell
 
 all:
